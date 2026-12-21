@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <title>Scanner DE2027</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172b4d;
+    }
+    .container {
+      max-width: 480px;
+      margin: 20px auto;
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h1 { text-align: center; font-size: 23px; }
+    .subtitle { text-align: center; color: #64748b; }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #cbd5e1; }
+    button {
+      border: 0;
+      background: #174477;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; }
+    .secondary { background: #64748b; }
+    .danger { background: #b42318; }
+    #reader { width: 100%; margin-top: 18px; }
+    #message {
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 9px;
+      background: #eff6ff;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .hidden { display: none; }
+    .agent { text-align: center; color: #475569; }
+    .small { font-size: 13px; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>DE2027</h1>
+    <p class="subtitle">Scanner officiel des billets</p>
+    <p class="subtitle"><strong>Dîner des Entrepreneurs 2027</strong></p>
+
+    <section id="login">
+      <h3>Connexion de l'agent</h3>
+      <input id="identifiant" type="text" placeholder="Identifiant de l'agent" autocomplete="username">
+      <input id="motDePasse" type="password" placeholder="Mot de passe" autocomplete="current-password">
+      <button id="loginBtn" onclick="connecter()">Se connecter</button>
+    </section>
+
+    <section id="scanner" class="hidden">
+      <p class="agent">Agent connecté : <strong id="agentNom"></strong></p>
+      <div id="reader"></div>
+      <button id="startBtn" onclick="demarrerCamera()">Activer la caméra</button>
+      <button class="secondary" onclick="arreterCamera()">Arrêter la caméra</button>
+
+      <div id="message">Prêt à scanner un billet.</div>
+
+      <button class="danger" onclick="deconnecter()">Se déconnecter</button>
+    </section>
+
+    <p class="small">Dîner des Entrepreneurs — 31 janvier 2027</p>
+  </main>
+
+<script>
+const API_URL = "https://de2027-scanner-api.musemk2-5.workers.dev/";
+
+let scanner = null;
+let cameraActive = false;
+let validationEnCours = false;
+
+function afficherMessage(message) {
+  document.getElementById("message").textContent = message;
+}
+
+function session() {
+  try {
+    return JSON.parse(localStorage.getItem("DE2027_SESSION") || "null");
+  } catch {
+    return null;
+  }
+}
+
+async function appelerAPI(data) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json();
+  return result;
+}
+
+async function connecter() {
+  const identifiant = document.getElementById("identifiant").value.trim();
+  const motDePasse = document.getElementById("motDePasse").value;
+  const bouton = document.getElementById("loginBtn");
+
+  if (!identifiant || !motDePasse) {
+    alert("Veuillez remplir les deux champs.");
+    return;
+  }
+
+  bouton.disabled = true;
+  bouton.textContent = "Connexion...";
+
+  try {
+    const result = await appelerAPI({
+      action: "login",
+      identifiant,
+      motDePasse
+    });
+
+    if (!result.success || !result.token) {
+      throw new Error(result.message || "Connexion refusée.");
+    }
+
+    localStorage.setItem("DE2027_SESSION", JSON.stringify({
+      token: result.token,
+      nom: result.nom || identifiant,
+      role: result.role || "",
+      date: Date.now()
+    }));
+
+    document.getElementById("motDePasse").value = "";
+    afficherEspaceAgent();
+
+  } catch (error) {
+    alert("Erreur de connexion : " + error.message);
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = "Se connecter";
+  }
+}
+
+function afficherEspaceAgent() {
+  const s = session();
+  if (!s || !s.token) return;
+
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("scanner").classList.remove("hidden");
+  document.getElementById("agentNom").textContent = s.nom;
+}
+
+async function demarrerCamera() {
+  if (cameraActive) return;
+
+  if (!window.Html5Qrcode) {
+    afficherMessage("Impossible de charger le lecteur QR.");
+    return;
+  }
+
+  try {
+    scanner = new Html5Qrcode("reader");
+
+    await scanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 240, height: 240 } },
+      async (qrValue) => {
+        if (validationEnCours) return;
+        validationEnCours = true;
+        await validerBillet(qrValue);
+      }
+    );
+
+    cameraActive = true;
+    afficherMessage("Caméra activée. Présentez le QR code du billet.");
+
+  } catch (error) {
+    afficherMessage("Impossible d'activer la caméra. Vérifiez l'autorisation Chrome et rechargez la page.");
+  }
+}
+
+async function arreterCamera() {
+  if (!scanner || !cameraActive) return;
+
+  try {
+    await scanner.stop();
+    cameraActive = false;
+    afficherMessage("Caméra arrêtée.");
+  } catch (error) {
+    afficherMessage("La caméra n'a pas pu être arrêtée correctement.");
+  }
+}
+
+async function validerBillet(qrValue) {
+  afficherMessage("Vérification du billet en cours...");
+
+  try {
+    const s = session();
+    if (!s || !s.token) {
+      throw new Error("Session expirée. Veuillez vous reconnecter.");
+    }
+
+    const result = await appelerAPI({
+      action: "validate",
+      token: s.token,
+      qrValue: qrValue
+    });
+
+    if (result.success) {
+      afficherMessage("ENTRÉE ACCEPTÉE — " + (result.message || "Billet validé."));
+    } else {
+      afficherMessage("ENTRÉE REFUSÉE — " + (result.message || "Billet non valide."));
+    }
+
+  } catch (error) {
+    afficherMessage("Erreur : " + error.message);
+  } finally {
+    validationEnCours = false;
+  }
+}
+
+async function deconnecter() {
+  const s = session();
+
+  await arreterCamera();
+
+  if (s && s.token) {
+    try {
+      await appelerAPI({
+        action: "logout",
+        token: s.token
+      });
+    } catch (error) {
+      // La session locale sera supprimée même si le réseau est indisponible.
+    }
+  }
+
+  localStorage.removeItem("DE2027_SESSION");
+  document.getElementById("scanner").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  afficherMessage("Vous êtes déconnecté.");
+}
+
+window.addEventListener("load", () => {
+  const s = session();
+
+  if (s && s.token && Date.now() - s.date < 6 * 60 * 60 * 1000) {
+    afficherEspaceAgent();
+  } else {
+    localStorage.removeItem("DE2027_SESSION");
+  }
+});
+</script>
+</body>
+</html>
