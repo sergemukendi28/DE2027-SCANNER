@@ -8,86 +8,11 @@
 <title>Scanner DE2027</title>
 <script src="https://unpkg.com/html5-qrcode"></script>
 
-/* FICHE PROFESSIONNELLE DE CONTRÔLE DE2027 */
-.result-card {
-  background: #ffffff;
-  border: 1px solid #dbe3ed;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-top: 16px;
-  box-shadow: 0 5px 18px #102b5012;
-}
-.result-header {
-  background: #12345b;
-  color: white;
-  padding: 18px;
-  text-align: center;
-}
-.result-header h2 {
-  margin: 0 0 5px;
-  font-size: 25px;
-}
-.result-header p {
-  margin: 0;
-  font-size: 12px;
-}
-.result-body {
-  padding: 18px;
-}
-.result-name {
-  font-size: 22px;
-  font-weight: bold;
-  color: #12345b;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
-}
-.result-info {
-  padding: 10px 0;
-  border-bottom: 1px solid #e5eaf0;
-  overflow-wrap: anywhere;
-}
-.result-info strong {
-  display: block;
-  color: #64748b;
-  font-size: 12px;
-  margin-bottom: 4px;
-}
-.result-info span {
-  font-weight: 600;
-  color: #172b4d;
-}
-.result-status {
-  margin-top: 18px;
-  padding: 20px 12px;
-  border-radius: 12px;
-  text-align: center;
-  font-weight: bold;
-}
-.result-status.accepted {
-  background: #dcfce7;
-  color: #166534;
-}
-.result-status.refused {
-  background: #fee2e2;
-  color: #991b1b;
-}
-.result-status h2 {
-  margin: 8px 0 4px;
-  font-size: 21px;
-}
-.result-status p {
-  margin: 5px 0 0;
-  font-size: 13px;
-}
-.result-footer {
-  text-align: center;
-  padding: 12px;
-  color: #64748b;
-  font-size: 11px;
-}
-  
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 16px;
@@ -95,6 +20,7 @@ body {
   background: #f1f5f9;
   color: #172b4d;
 }
+
 .container {
   max-width: 480px;
   margin: 15px auto;
@@ -103,8 +29,15 @@ body {
   border-radius: 16px;
   box-shadow: 0 4px 18px #00000012;
 }
-h1, .subtitle { text-align: center; }
-.subtitle { color: #64748b; }
+
+h1, .subtitle {
+  text-align: center;
+}
+
+.subtitle {
+  color: #64748b;
+}
+
 input, button {
   width: 100%;
   padding: 14px;
@@ -112,7 +45,11 @@ input, button {
   border-radius: 9px;
   font-size: 16px;
 }
-input { border: 1px solid #cbd5e1; }
+
+input {
+  border: 1px solid #cbd5e1;
+}
+
 button {
   border: 0;
   background: #174477;
@@ -120,15 +57,26 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-button:disabled { opacity: .5; }
-.secondary { background: #64748b; }
-.danger { background: #b42318; }
+
+button:disabled {
+  opacity: .5;
+}
+
+.secondary {
+  background: #64748b;
+}
+
+.danger {
+  background: #b42318;
+}
+
 #reader {
   width: 100%;
   margin-top: 18px;
   overflow: hidden;
   border-radius: 12px;
 }
+
 #message {
   margin-top: 16px;
   padding: 14px;
@@ -138,9 +86,116 @@ button:disabled { opacity: .5; }
   overflow-wrap: anywhere;
   font-weight: bold;
 }
-.hidden { display: none; }
-.agent { text-align: center; color: #475569; }
-.small { font-size: 13px; color: #64748b; text-align: center; }
+
+.hidden {
+  display: none;
+}
+
+.agent {
+  text-align: center;
+  color: #475569;
+}
+
+.small {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* FICHE PROFESSIONNELLE DE CONTRÔLE DE2027 */
+
+.result-card {
+  background: #ffffff;
+  border: 1px solid #dbe3ed;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 4px;
+  box-shadow: 0 5px 18px #102b5012;
+  text-align: left;
+  font-weight: normal;
+}
+
+.result-header {
+  background: #12345b;
+  color: white;
+  padding: 18px;
+  text-align: center;
+}
+
+.result-header h2 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+
+.result-header p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.result-body {
+  padding: 18px;
+}
+
+.result-name {
+  font-size: 22px;
+  font-weight: bold;
+  color: #12345b;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.result-info {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5eaf0;
+  overflow-wrap: anywhere;
+}
+
+.result-info strong {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.result-info span {
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.result-status {
+  margin-top: 18px;
+  padding: 20px 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.result-status.accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.result-status.refused {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.result-status h2 {
+  margin: 8px 0 4px;
+  font-size: 21px;
+}
+
+.result-status p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.result-footer {
+  text-align: center;
+  padding: 12px;
+  color: #64748b;
+  font-size: 11px;
+}
 </style>
 </head>
 
@@ -152,15 +207,24 @@ button:disabled { opacity: .5; }
 
   <section id="login">
     <h3>Connexion de l'agent</h3>
+
     <input id="identifiant" type="text"
-      placeholder="Identifiant de l'agent" autocomplete="username">
+      placeholder="Identifiant de l'agent"
+      autocomplete="username">
+
     <input id="motDePasse" type="password"
-      placeholder="Mot de passe" autocomplete="current-password">
-    <button id="loginBtn" onclick="connecter()">Se connecter</button>
+      placeholder="Mot de passe"
+      autocomplete="current-password">
+
+    <button id="loginBtn" onclick="connecter()">
+      Se connecter
+    </button>
   </section>
 
   <section id="scannerSection" class="hidden">
-    <p class="agent">Agent connecté : <strong id="agentNom"></strong></p>
+    <p class="agent">
+      Agent connecté : <strong id="agentNom"></strong>
+    </p>
 
     <div id="reader"></div>
 
@@ -178,7 +242,9 @@ button:disabled { opacity: .5; }
 
     <div id="message">Prêt à scanner un billet.</div>
 
-    <button class="danger" onclick="deconnecter()">Se déconnecter</button>
+    <button class="danger" onclick="deconnecter()">
+      Se déconnecter
+    </button>
   </section>
 
   <p class="small">31 janvier 2027 — DE2027</p>
@@ -199,7 +265,9 @@ function afficherMessage(message) {
 
 function session() {
   try {
-    return JSON.parse(localStorage.getItem("DE2027_SESSION") || "null");
+    return JSON.parse(
+      localStorage.getItem("DE2027_SESSION") || "null"
+    );
   } catch {
     return null;
   }
@@ -208,7 +276,9 @@ function session() {
 async function appelerAPI(data) {
   const response = await fetch(API_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json"
+    },
     body: JSON.stringify(data)
   });
 
@@ -217,8 +287,12 @@ async function appelerAPI(data) {
 }
 
 async function connecter() {
-  const identifiant = document.getElementById("identifiant").value.trim();
-  const motDePasse = document.getElementById("motDePasse").value;
+  const identifiant =
+    document.getElementById("identifiant").value.trim();
+
+  const motDePasse =
+    document.getElementById("motDePasse").value;
+
   const bouton = document.getElementById("loginBtn");
 
   if (!identifiant || !motDePasse) {
@@ -240,12 +314,15 @@ async function connecter() {
       throw new Error(result.message || "Connexion refusée.");
     }
 
-    localStorage.setItem("DE2027_SESSION", JSON.stringify({
-      token: result.token,
-      nom: result.nom || identifiant,
-      role: result.role || "",
-      date: Date.now()
-    }));
+    localStorage.setItem(
+      "DE2027_SESSION",
+      JSON.stringify({
+        token: result.token,
+        nom: result.nom || identifiant,
+        role: result.role || "",
+        date: Date.now()
+      })
+    );
 
     document.getElementById("motDePasse").value = "";
     afficherEspaceAgent();
@@ -260,16 +337,21 @@ async function connecter() {
 
 function afficherEspaceAgent() {
   const s = session();
+
   if (!s || !s.token) return;
 
   document.getElementById("login").classList.add("hidden");
-  document.getElementById("scannerSection").classList.remove("hidden");
+
+  document.getElementById("scannerSection")
+    .classList.remove("hidden");
+
   document.getElementById("agentNom").textContent = s.nom;
 }
 
 async function chargerCameras() {
   try {
     cameras = await Html5Qrcode.getCameras();
+
     if (!cameras || cameras.length === 0) {
       throw new Error("Aucune caméra détectée.");
     }
@@ -278,11 +360,16 @@ async function chargerCameras() {
       /back|rear|environment|arrière|dos/i.test(c.label)
     );
 
-    if (cameraIndex < 0) cameraIndex = cameras.length - 1;
+    if (cameraIndex < 0) {
+      cameraIndex = cameras.length - 1;
+    }
 
     return true;
+
   } catch (error) {
-    afficherMessage("Impossible de détecter les caméras : " + error.message);
+    afficherMessage(
+      "Impossible de détecter les caméras : " + error.message
+    );
     return false;
   }
 }
@@ -302,7 +389,9 @@ async function demarrerCamera() {
     if (!ok) return;
 
     scanner = new Html5Qrcode("reader", {
-      formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
+      formatsToSupport: [
+        Html5QrcodeSupportedFormats.QR_CODE
+      ],
       verbose: false,
       experimentalFeatures: {
         useBarCodeDetectorIfSupported: true
@@ -316,14 +405,21 @@ async function demarrerCamera() {
       {
         fps: 15,
         qrbox: function(width, height) {
-          const taille = Math.floor(Math.min(width, height) * 0.80);
-          return { width: taille, height: taille };
+          const taille = Math.floor(
+            Math.min(width, height) * 0.80
+          );
+
+          return {
+            width: taille,
+            height: taille
+          };
         },
         aspectRatio: 1.0,
         disableFlip: false
       },
       async function(qrValue) {
         if (validationEnCours) return;
+
         validationEnCours = true;
         await validerBillet(qrValue);
       },
@@ -331,7 +427,10 @@ async function demarrerCamera() {
     );
 
     cameraActive = true;
-    afficherMessage("Caméra active. Placez le QR code au centre du cadre, sans bouger.");
+
+    afficherMessage(
+      "Caméra active. Placez le QR code au centre du cadre, sans bouger."
+    );
 
   } catch (error) {
     cameraActive = false;
@@ -348,7 +447,11 @@ async function changerCamera() {
   if (!ok) return;
 
   cameraIndex = (cameraIndex + 1) % cameras.length;
-  afficherMessage("Caméra sélectionnée : " + cameras[cameraIndex].label);
+
+  afficherMessage(
+    "Caméra sélectionnée : " + cameras[cameraIndex].label
+  );
+
   await demarrerCamera();
 }
 
@@ -358,14 +461,16 @@ async function arreterCamera() {
   try {
     await scanner.stop();
     await scanner.clear();
+
     cameraActive = false;
     afficherMessage("Caméra arrêtée.");
+
   } catch (error) {
-    afficherMessage("Impossible d'arrêter la caméra : " + error.message);
+    afficherMessage(
+      "Impossible d'arrêter la caméra : " + error.message
+    );
   }
 }
-
-
 
 async function validerBillet(qrValue) {
   afficherMessage("QR code détecté. Vérification en cours...");
@@ -385,22 +490,27 @@ async function validerBillet(qrValue) {
 
     const accepte = result.success === true;
     const classe = accepte ? "accepted" : "refused";
-    const titre = accepte ? "BILLET VALIDÉ" : "BILLET REFUSÉ";
+    const titre = accepte
+      ? "BILLET VALIDÉ"
+      : "BILLET REFUSÉ";
+
     const sousTitre = accepte
       ? "ENTRÉE ACCEPTÉE"
       : (result.message || "ENTRÉE REFUSÉE");
 
-    const safe = value => String(value || "Non renseigné")
-      .replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[c]);
+    const safe = value =>
+      String(value || "Non renseigné")
+        .replace(/[&<>"']/g, c => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[c]);
 
     document.getElementById("message").innerHTML = `
       <div class="result-card">
+
         <div class="result-header">
           <h2>DE2027</h2>
           <p>DÎNER DES ENTREPRENEURS 2027</p>
@@ -408,6 +518,7 @@ async function validerBillet(qrValue) {
         </div>
 
         <div class="result-body">
+
           <div style="text-align:center;font-size:12px;color:#64748b">
             IDENTITÉ DU PARTICIPANT
           </div>
@@ -452,25 +563,30 @@ async function validerBillet(qrValue) {
           </div>
 
           <div class="result-status ${classe}">
-            <div style="font-size:30px">${accepte ? "✓" : "✕"}</div>
+            <div style="font-size:30px">
+              ${accepte ? "✓" : "✕"}
+            </div>
+
             <h2>${titre}</h2>
             <p>${safe(sousTitre)}</p>
           </div>
+
         </div>
 
         <div class="result-footer">
           DÎNER DES ENTREPRENEURS 2027 — 31 JANVIER 2027
         </div>
+
       </div>
     `;
 
   } catch (error) {
     afficherMessage("Erreur : " + error.message);
+
   } finally {
     validationEnCours = false;
   }
 }
-
 
 async function deconnecter() {
   const s = session();
@@ -479,25 +595,38 @@ async function deconnecter() {
 
   if (s && s.token) {
     try {
-      await appelerAPI({ action: "logout", token: s.token });
+      await appelerAPI({
+        action: "logout",
+        token: s.token
+      });
     } catch (error) {}
   }
 
   localStorage.removeItem("DE2027_SESSION");
-  document.getElementById("scannerSection").classList.add("hidden");
-  document.getElementById("login").classList.remove("hidden");
+
+  document.getElementById("scannerSection")
+    .classList.add("hidden");
+
+  document.getElementById("login")
+    .classList.remove("hidden");
+
   afficherMessage("Vous êtes déconnecté.");
 }
 
 window.addEventListener("load", function() {
   const s = session();
 
-  if (s && s.token && Date.now() - s.date < 6 * 60 * 60 * 1000) {
+  if (
+    s &&
+    s.token &&
+    Date.now() - s.date < 6 * 60 * 60 * 1000
+  ) {
     afficherEspaceAgent();
   } else {
     localStorage.removeItem("DE2027_SESSION");
   }
 });
 </script>
+
 </body>
 </html>
