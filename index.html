@@ -365,6 +365,7 @@ async function arreterCamera() {
 }
 
 
+
 async function validerBillet(qrValue) {
   afficherMessage("QR code détecté. Vérification en cours...");
 
@@ -381,29 +382,86 @@ async function validerBillet(qrValue) {
       qrValue: qrValue
     });
 
-    const message = `
-      <div style="text-align:left">
-        <h3 style="text-align:center">
-          ${result.success ? "ENTRÉE VALIDÉE" : "ENTRÉE REFUSÉE"}
-        </h3>
+    const accepte = result.success === true;
+    const classe = accepte ? "accepted" : "refused";
+    const titre = accepte ? "BILLET VALIDÉ" : "BILLET REFUSÉ";
+    const sousTitre = accepte
+      ? "ENTRÉE ACCEPTÉE"
+      : (result.message || "ENTRÉE REFUSÉE");
 
-        <p><strong>Nom :</strong> ${result.participant || "Non disponible"}</p>
-        <p><strong>Prénom :</strong> ${result.prenom || "Non disponible"}</p>
-        <p><strong>Postnom :</strong> ${result.postnom || "Non disponible"}</p>
-        <p><strong>Fonction :</strong> ${result.fonction || "Non renseignée"}</p>
-        <p><strong>Entreprise :</strong> ${result.entreprise || "Non renseignée"}</p>
-        <p><strong>Référence :</strong> ${result.reference || qrValue}</p>
-        <p><strong>Agent :</strong> ${result.agent || s.nom}</p>
+    const safe = value => String(value || "Non renseigné")
+      .replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[c]);
 
-        <h3 style="text-align:center;color:${result.success ? "green" : "red"}">
-          ${result.statut || (result.success ? "BILLET VALIDÉ" : "BILLET REFUSÉ")}
-        </h3>
+    document.getElementById("message").innerHTML = `
+      <div class="result-card">
+        <div class="result-header">
+          <h2>DE2027</h2>
+          <p>DÎNER DES ENTREPRENEURS 2027</p>
+          <p>CONTRÔLE OFFICIEL DES BILLETS</p>
+        </div>
 
-        <p style="text-align:center">${result.message || ""}</p>
+        <div class="result-body">
+          <div style="text-align:center;font-size:12px;color:#64748b">
+            IDENTITÉ DU PARTICIPANT
+          </div>
+
+          <div class="result-name">
+            ${safe(result.participant)}
+          </div>
+
+          <div class="result-info">
+            <strong>PRÉNOM</strong>
+            <span>${safe(result.prenom)}</span>
+          </div>
+
+          <div class="result-info">
+            <strong>NOM</strong>
+            <span>${safe(result.nom)}</span>
+          </div>
+
+          <div class="result-info">
+            <strong>POSTNOM</strong>
+            <span>${safe(result.postnom)}</span>
+          </div>
+
+          <div class="result-info">
+            <strong>FONCTION</strong>
+            <span>${safe(result.fonction)}</span>
+          </div>
+
+          <div class="result-info">
+            <strong>ENTREPRISE</strong>
+            <span>${safe(result.entreprise)}</span>
+          </div>
+
+          <div class="result-info">
+            <strong>RÉFÉRENCE DU BILLET</strong>
+            <span>${safe(result.reference || qrValue)}</span>
+          </div>
+
+          <div class="result-info">
+            <strong>AGENT DE CONTRÔLE</strong>
+            <span>${safe(result.agent || s.nom)}</span>
+          </div>
+
+          <div class="result-status ${classe}">
+            <div style="font-size:30px">${accepte ? "✓" : "✕"}</div>
+            <h2>${titre}</h2>
+            <p>${safe(sousTitre)}</p>
+          </div>
+        </div>
+
+        <div class="result-footer">
+          DÎNER DES ENTREPRENEURS 2027 — 31 JANVIER 2027
+        </div>
       </div>
     `;
-
-    document.getElementById("message").innerHTML = message;
 
   } catch (error) {
     afficherMessage("Erreur : " + error.message);
