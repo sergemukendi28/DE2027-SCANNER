@@ -287,11 +287,13 @@ async function arreterCamera() {
   }
 }
 
+
 async function validerBillet(qrValue) {
-  afficherMessage("QR code détecté. Vérification du billet...");
+  afficherMessage("QR code détecté. Vérification en cours...");
 
   try {
     const s = session();
+
     if (!s || !s.token) {
       throw new Error("Session expirée. Reconnectez-vous.");
     }
@@ -302,11 +304,29 @@ async function validerBillet(qrValue) {
       qrValue: qrValue
     });
 
-    if (result.success) {
-      afficherMessage("ENTRÉE ACCEPTÉE — " + (result.message || "Billet validé."));
-    } else {
-      afficherMessage("ENTRÉE REFUSÉE — " + (result.message || "Billet non valide."));
-    }
+    const message = `
+      <div style="text-align:left">
+        <h3 style="text-align:center">
+          ${result.success ? "ENTRÉE VALIDÉE" : "ENTRÉE REFUSÉE"}
+        </h3>
+
+        <p><strong>Nom :</strong> ${result.participant || "Non disponible"}</p>
+        <p><strong>Prénom :</strong> ${result.prenom || "Non disponible"}</p>
+        <p><strong>Postnom :</strong> ${result.postnom || "Non disponible"}</p>
+        <p><strong>Fonction :</strong> ${result.fonction || "Non renseignée"}</p>
+        <p><strong>Entreprise :</strong> ${result.entreprise || "Non renseignée"}</p>
+        <p><strong>Référence :</strong> ${result.reference || qrValue}</p>
+        <p><strong>Agent :</strong> ${result.agent || s.nom}</p>
+
+        <h3 style="text-align:center;color:${result.success ? "green" : "red"}">
+          ${result.statut || (result.success ? "BILLET VALIDÉ" : "BILLET REFUSÉ")}
+        </h3>
+
+        <p style="text-align:center">${result.message || ""}</p>
+      </div>
+    `;
+
+    document.getElementById("message").innerHTML = message;
 
   } catch (error) {
     afficherMessage("Erreur : " + error.message);
@@ -314,6 +334,7 @@ async function validerBillet(qrValue) {
     validationEnCours = false;
   }
 }
+
 
 async function deconnecter() {
   const s = session();
