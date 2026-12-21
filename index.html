@@ -2,88 +2,109 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b50">
-  <title>Scanner DE2027</title>
-  <script src="https://unpkg.com/html5-qrcode"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172b4d;
-    }
-    .container {
-      max-width: 480px;
-      margin: 20px auto;
-      background: white;
-      padding: 22px;
-      border-radius: 16px;
-      box-shadow: 0 4px 18px #00000012;
-    }
-    h1 { text-align: center; font-size: 23px; }
-    .subtitle { text-align: center; color: #64748b; }
-    input, button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border-radius: 9px;
-      font-size: 16px;
-    }
-    input { border: 1px solid #cbd5e1; }
-    button {
-      border: 0;
-      background: #174477;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .5; }
-    .secondary { background: #64748b; }
-    .danger { background: #b42318; }
-    #reader { width: 100%; margin-top: 18px; }
-    #message {
-      margin-top: 16px;
-      padding: 13px;
-      border-radius: 9px;
-      background: #eff6ff;
-      text-align: center;
-      overflow-wrap: anywhere;
-    }
-    .hidden { display: none; }
-    .agent { text-align: center; color: #475569; }
-    .small { font-size: 13px; color: #64748b; text-align: center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>Scanner DE2027</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172b4d;
+}
+.container {
+  max-width: 480px;
+  margin: 15px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #00000012;
+}
+h1, .subtitle { text-align: center; }
+.subtitle { color: #64748b; }
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+input { border: 1px solid #cbd5e1; }
+button {
+  border: 0;
+  background: #174477;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; }
+.secondary { background: #64748b; }
+.danger { background: #b42318; }
+#reader {
+  width: 100%;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+#message {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #eff6ff;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-weight: bold;
+}
+.hidden { display: none; }
+.agent { text-align: center; color: #475569; }
+.small { font-size: 13px; color: #64748b; text-align: center; }
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <h1>DE2027</h1>
-    <p class="subtitle">Scanner officiel des billets</p>
-    <p class="subtitle"><strong>Dîner des Entrepreneurs 2027</strong></p>
+<main class="container">
+  <h1>DE2027</h1>
+  <p class="subtitle">Scanner officiel des billets</p>
+  <p class="subtitle"><strong>Dîner des Entrepreneurs 2027</strong></p>
 
-    <section id="login">
-      <h3>Connexion de l'agent</h3>
-      <input id="identifiant" type="text" placeholder="Identifiant de l'agent" autocomplete="username">
-      <input id="motDePasse" type="password" placeholder="Mot de passe" autocomplete="current-password">
-      <button id="loginBtn" onclick="connecter()">Se connecter</button>
-    </section>
+  <section id="login">
+    <h3>Connexion de l'agent</h3>
+    <input id="identifiant" type="text"
+      placeholder="Identifiant de l'agent" autocomplete="username">
+    <input id="motDePasse" type="password"
+      placeholder="Mot de passe" autocomplete="current-password">
+    <button id="loginBtn" onclick="connecter()">Se connecter</button>
+  </section>
 
-    <section id="scanner" class="hidden">
-      <p class="agent">Agent connecté : <strong id="agentNom"></strong></p>
-      <div id="reader"></div>
-      <button id="startBtn" onclick="demarrerCamera()">Activer la caméra</button>
-      <button class="secondary" onclick="arreterCamera()">Arrêter la caméra</button>
+  <section id="scannerSection" class="hidden">
+    <p class="agent">Agent connecté : <strong id="agentNom"></strong></p>
 
-      <div id="message">Prêt à scanner un billet.</div>
+    <div id="reader"></div>
 
-      <button class="danger" onclick="deconnecter()">Se déconnecter</button>
-    </section>
+    <button id="startBtn" onclick="demarrerCamera()">
+      Activer la caméra arrière
+    </button>
 
-    <p class="small">Dîner des Entrepreneurs — 31 janvier 2027</p>
-  </main>
+    <button class="secondary" onclick="arreterCamera()">
+      Arrêter la caméra
+    </button>
+
+    <button class="secondary" onclick="changerCamera()">
+      Changer de caméra
+    </button>
+
+    <div id="message">Prêt à scanner un billet.</div>
+
+    <button class="danger" onclick="deconnecter()">Se déconnecter</button>
+  </section>
+
+  <p class="small">31 janvier 2027 — DE2027</p>
+</main>
 
 <script>
 const API_URL = "https://de2027-scanner-api.musemk2-5.workers.dev/";
@@ -91,6 +112,8 @@ const API_URL = "https://de2027-scanner-api.musemk2-5.workers.dev/";
 let scanner = null;
 let cameraActive = false;
 let validationEnCours = false;
+let cameras = [];
+let cameraIndex = 0;
 
 function afficherMessage(message) {
   document.getElementById("message").textContent = message;
@@ -162,37 +185,93 @@ function afficherEspaceAgent() {
   if (!s || !s.token) return;
 
   document.getElementById("login").classList.add("hidden");
-  document.getElementById("scanner").classList.remove("hidden");
+  document.getElementById("scannerSection").classList.remove("hidden");
   document.getElementById("agentNom").textContent = s.nom;
+}
+
+async function chargerCameras() {
+  try {
+    cameras = await Html5Qrcode.getCameras();
+    if (!cameras || cameras.length === 0) {
+      throw new Error("Aucune caméra détectée.");
+    }
+
+    cameraIndex = cameras.findIndex(c =>
+      /back|rear|environment|arrière|dos/i.test(c.label)
+    );
+
+    if (cameraIndex < 0) cameraIndex = cameras.length - 1;
+
+    return true;
+  } catch (error) {
+    afficherMessage("Impossible de détecter les caméras : " + error.message);
+    return false;
+  }
 }
 
 async function demarrerCamera() {
   if (cameraActive) return;
 
   if (!window.Html5Qrcode) {
-    afficherMessage("Impossible de charger le lecteur QR.");
+    afficherMessage("Le lecteur QR n'a pas pu être chargé.");
     return;
   }
 
+  afficherMessage("Préparation de la caméra...");
+
   try {
-    scanner = new Html5Qrcode("reader");
+    const ok = await chargerCameras();
+    if (!ok) return;
+
+    scanner = new Html5Qrcode("reader", {
+      formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
+      verbose: false,
+      experimentalFeatures: {
+        useBarCodeDetectorIfSupported: true
+      }
+    });
+
+    const camera = cameras[cameraIndex];
 
     await scanner.start(
-      { facingMode: "environment" },
-      { fps: 10, qrbox: { width: 240, height: 240 } },
-      async (qrValue) => {
+      camera.id,
+      {
+        fps: 15,
+        qrbox: function(width, height) {
+          const taille = Math.floor(Math.min(width, height) * 0.80);
+          return { width: taille, height: taille };
+        },
+        aspectRatio: 1.0,
+        disableFlip: false
+      },
+      async function(qrValue) {
         if (validationEnCours) return;
         validationEnCours = true;
         await validerBillet(qrValue);
-      }
+      },
+      function() {}
     );
 
     cameraActive = true;
-    afficherMessage("Caméra activée. Présentez le QR code du billet.");
+    afficherMessage("Caméra active. Placez le QR code au centre du cadre, sans bouger.");
 
   } catch (error) {
-    afficherMessage("Impossible d'activer la caméra. Vérifiez l'autorisation Chrome et rechargez la page.");
+    cameraActive = false;
+    afficherMessage("Erreur caméra : " + error.message);
   }
+}
+
+async function changerCamera() {
+  if (cameraActive) {
+    await arreterCamera();
+  }
+
+  const ok = await chargerCameras();
+  if (!ok) return;
+
+  cameraIndex = (cameraIndex + 1) % cameras.length;
+  afficherMessage("Caméra sélectionnée : " + cameras[cameraIndex].label);
+  await demarrerCamera();
 }
 
 async function arreterCamera() {
@@ -200,20 +279,21 @@ async function arreterCamera() {
 
   try {
     await scanner.stop();
+    await scanner.clear();
     cameraActive = false;
     afficherMessage("Caméra arrêtée.");
   } catch (error) {
-    afficherMessage("La caméra n'a pas pu être arrêtée correctement.");
+    afficherMessage("Impossible d'arrêter la caméra : " + error.message);
   }
 }
 
 async function validerBillet(qrValue) {
-  afficherMessage("Vérification du billet en cours...");
+  afficherMessage("QR code détecté. Vérification du billet...");
 
   try {
     const s = session();
     if (!s || !s.token) {
-      throw new Error("Session expirée. Veuillez vous reconnecter.");
+      throw new Error("Session expirée. Reconnectez-vous.");
     }
 
     const result = await appelerAPI({
@@ -242,22 +322,17 @@ async function deconnecter() {
 
   if (s && s.token) {
     try {
-      await appelerAPI({
-        action: "logout",
-        token: s.token
-      });
-    } catch (error) {
-      // La session locale sera supprimée même si le réseau est indisponible.
-    }
+      await appelerAPI({ action: "logout", token: s.token });
+    } catch (error) {}
   }
 
   localStorage.removeItem("DE2027_SESSION");
-  document.getElementById("scanner").classList.add("hidden");
+  document.getElementById("scannerSection").classList.add("hidden");
   document.getElementById("login").classList.remove("hidden");
   afficherMessage("Vous êtes déconnecté.");
 }
 
-window.addEventListener("load", () => {
+window.addEventListener("load", function() {
   const s = session();
 
   if (s && s.token && Date.now() - s.date < 6 * 60 * 60 * 1000) {
